@@ -12,7 +12,13 @@
 		"i18n:check": "vitest run src/core/i18n.test.ts",
 		"assets": "node scripts/version.ts && node --import ./scripts/resolve-ts.mjs scripts/icons.ts && node --import ./scripts/resolve-ts.mjs scripts/ui.ts && node --import ./scripts/resolve-ts.mjs scripts/profiles.ts && node scripts/logi.ts && node --import ./scripts/resolve-ts.mjs scripts/logi-profile.ts",
 		"version:sync": "node scripts/version.ts",
-		"logi:pack": "node scripts/logi-pack.ts"
+		"logi:pack": "node scripts/logi-pack.ts",
+		"review:build": "cd review-first && node build.mjs",
+		"review:check": "npm run review:build && cd review-first && node --test tests/*.mjs && python3 -m unittest discover -s tests && streamdeck validate com.steveswanson.reviewfirst.sdPlugin",
+		"review:demo": "npm run review:build && cd review-first && node demo.mjs",
+		"review:pair": "node review-first/connect.mjs",
+		"review:alerts": "node review-first/alerts.mjs",
+		"review:install": "python3 review-first/install.py"
 	},
 	"type": "module",
 	"devDependencies": {
@@ -30,7 +36,8 @@
 		"rollup": "4.65.0",
 		"rollup-plugin-esbuild": "6.2.1",
 		"typescript": "7.0.2",
-		"vitest": "5.0.5"
+		"vitest": "5.0.5",
+		"ws": "8.22.0"
 	},
 	"dependencies": {
 		"@elgato/streamdeck": "3.0.3",

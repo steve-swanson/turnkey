@@ -14,7 +14,7 @@ jobs:
 
   release-please:
     # Merging a release PR races the tag job and publish; the next push opens the next release PR.
-    if: "!startsWith(github.event.head_commit.message, 'chore(main): release')"
+    if: "github.repository == 'alejandrom2/turnkey' && !startsWith(github.event.head_commit.message, 'chore(main): release')"
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -57,6 +57,7 @@ jobs:
 
   # A merged release PR leaves package.json at a version with no tag yet: once CI passes, tag it, then publish that tag.
   tag:
+    if: github.repository == 'alejandrom2/turnkey'
     needs: ci
     runs-on: ubuntu-latest
     permissions:

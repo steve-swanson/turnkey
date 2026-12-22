@@ -1,3 +1,14 @@
+## Review First for Stream Deck + XL
+
+This fork adds a **read-only T3 Code dashboard for the 36-key, six-dial Stream Deck + XL on macOS**. See requests, failures, running chats and unread results across linked machines. Tap a chat to open it in T3 Code or hold it to see its agents.
+
+**[Build, pair and install Review First](review-first/README.md)** · [Keys and dials](review-first/README.md#using-the-deck) · [Optional display settings](review-first/README.md#optional-display-settings)
+
+Review First discovers computer names from T3. No personal configuration file is required. It builds alongside the original Turnkey plugins and uses a separate profile. The upstream downloads below contain the original Turnkey plugins only.
+
+---
+
+
 <div align="center">
 
 <img src="docs/logo.png" alt="Turnkey logo: three Stream Deck keys" width="240" height="240">

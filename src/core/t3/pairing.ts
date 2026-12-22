@@ -209,9 +209,10 @@ export async function redeemPairingCode(
  * Re-checks the environment and mints a fresh ticket for one socket attempt, as T3 Code's own clients do.
  * The returned URL carries the ticket: never log it.
  */
-export async function socketUrl(url: string, credential: Credential, fetchFn: typeof fetch): Promise<string> {
+export async function socketUrl(url: string, credential: Credential, fetchFn: typeof fetch, onLabel?: (label: string) => void): Promise<string> {
 	const environment = await readEnvironment(url, fetchFn);
 	if (environment.environmentId !== credential.environmentId) throw new Error(t("pairing.different", { host: hostOf(url) }));
+	onLabel?.(environment.label);
 	const mint = async (path: string) => {
 		try {
 			return await fetchFn(`${url}${path}`, {

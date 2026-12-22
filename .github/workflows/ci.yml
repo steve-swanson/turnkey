@@ -29,6 +29,7 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run lint
+      - run: npm run review:check
       # Generated inspectors, icons, profiles and the manifest version must be committed as `npm run assets` writes them.
       - run: npm run assets
       - name: Generated files are committed

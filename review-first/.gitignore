@@ -1,0 +1,18 @@
+# Local credentials, overrides and Stream Deck backups must stay private.
+*.local.json
+setup.json*
+display.json
+preview-until
+health.json
+*.plist
+*.sdProfile/
+*.streamDeckProfilesBackup
+backups/
+*.log
+.env*
+# Regenerate from the fork.
+*.sdPlugin/
+*.streamDeckPlugin
+turnkey.mjs
+*.html
+__pycache__/

@@ -1,0 +1,4 @@
+{
+	"motion": true,
+	"projectAliases": { "example-shopping-cart": "Cart" }
+}
